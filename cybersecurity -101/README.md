@@ -1,4 +1,4 @@
-# Cybersecurity 101 - TryHackMe
+# Cybersecurity-learning-journey- TryHackMe
 
 ## What I Learned
 - Security principles, CIA Triad, threat actors, attack types
