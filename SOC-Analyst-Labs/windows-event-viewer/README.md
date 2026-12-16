@@ -1,42 +1,106 @@
-Windows Event Viewer – SOC Practical Lab
+🛡️ Windows SOC Practical Lab – Day 11
 
-Objective
+1. Lab Overview
 
-Understand Windows Event Viewer and investigate Windows security logs.
+Objective: Understand Windows Security logs, investigate authentication events, inspect Windows services, and review Microsoft Defender protection status.
 
-Environment
+Environment:
 
 - Operating System: Windows 11
 - Tool: Windows Event Viewer
-- Log Category: Windows Security
+- Security Tool: Microsoft Defender
+- Lab Type: Defensive Security / SOC Analyst Practice
 
-Concepts Learned
+2. Windows Event Viewer Investigation
 
-Event ID 4624
+Event ID 4624 – Successful Logon
 
-Represents a successful account logon.
+Observed a successful logon event in Windows Security logs.
 
-Event ID 4625
+Investigation findings:
 
-Represents a failed account logon.
+- Event ID: 4624
+- Logon Type: 5
+- Source Network Address: Not available in the inspected event
 
-SOC Investigation Approach
+Analysis:
 
-1. Identify suspicious login patterns.
-2. Review relevant event timestamps.
-3. Examine account and logon information.
-4. Look for repeated failed login attempts.
-5. Check whether a successful login followed suspicious failures.
-6. Document findings and escalate when necessary.
+Logon Type 5 represents a Windows service logon.
 
-Practical Observations
+A SOC Analyst should verify the associated service and account before deciding whether the activity is suspicious.
 
-To be updated with findings from my completed lab exercises.
+Event ID 4625 – Failed Logon
 
-Key Learning
+Attempted to locate Event ID 4625.
 
-Windows Security logs help SOC Analysts investigate authentication activity and identify potentially suspicious login patterns.
+Observation: No matching events were found during the initial filtered search.
 
-Status
+This does not necessarily mean that failed logins have never occurred.
 
-Learning and practising – SOC Analyst Training.
+3. Windows Services Investigation
+
+Inspected the Windows Update service using "services.msc".
+
+Findings:
+
+- Service: Windows Update
+- Status: Stopped
+- Startup Type: Manual
+
+Analysis:
+
+A stopped service with Manual startup is not automatically suspicious. Its expected behaviour should be verified before drawing conclusions.
+
+4. Microsoft Defender Investigation
+
+Inspected Windows Security.
+
+Findings:
+
+- Real-time Protection: ON
+- Protection History: No recent actions
+- Security Intelligence: Up to date
+- Last Updated Information: Visible
+
+Analysis:
+
+Real-time protection was enabled and security intelligence was up to date at the time of inspection.
+
+No recent actions were displayed in Protection History.
+
+5. SOC Investigation Methodology
+
+Practised the following investigation approach:
+
+1. Identify relevant Windows Security events.
+2. Review event IDs and logon types.
+3. Inspect account and authentication information.
+4. Check related Windows services.
+5. Review endpoint protection status.
+6. Record observations and validate suspicious activity.
+7. Escalate confirmed concerns according to incident response procedures.
+
+6. Key Learning Outcomes
+
+- Windows Event Viewer fundamentals
+- Event ID 4624 and 4625
+- Windows Logon Types
+- Service Logon (Type 5)
+- Windows Services monitoring
+- Microsoft Defender fundamentals
+- Security Intelligence updates
+- Basic SOC investigation methodology
+
+7. Lab Status
+
+Completed: Day 11 practical exercises
+
+Assessment: 4/5
+
+Learning Track: 120-Day SOC Analyst + AI Roadmap
+
+---
+
+Author: Tharun Reddy Muli
+
+Aspiring SOC Analyst | Cybersecurity Learner | Blue Team Enthusiast
